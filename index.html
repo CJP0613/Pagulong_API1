@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>API Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9f43, #ff6b81, #a55eea);
+        }
+
+        header {
+            background: #222;
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 30px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #333;
+            padding: 10px 0;
+            gap: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        nav button {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: #ff9f43;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .tab-page {
+            display: none;
+            padding: 40px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .api-btn {
+            background: #ff9f43;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .api-btn:hover {
+            background: #ffbe76;
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 430px;
+            margin-top: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.03);
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 600px;
+            margin: auto;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+    </style>
+</head>
+<body>
+
+<header>API Dashboard</header>
+
+<nav>
+    <button onclick="showTab('placedog')">PlaceDog</button>
+    <button onclick="showTab('placebear')">PlaceBear</button>
+    <button onclick="showTab('dogapi')">The Dog API</button>
+    <button onclick="showTab('catapi')">The Cat API</button>
+</nav>
+
+<div id="placedog" class="tab-page">
+    <div class="card">
+        <h2>PlaceDog API (No Key Required)</h2>
+        <button class="api-btn" onclick="loadPlaceDog()">Load Random Dog</button>
+        <br>
+        <img id="placedogImg" src="" alt="">
+    </div>
+</div>
+
+<div id="placebear" class="tab-page">
+    <div class="card">
+        <h2>PlaceBear API (No Key Required)</h2>
+        <button class="api-btn" onclick="loadPlaceBear()">Load Random Bear</button>
+        <br>
+        <img id="placebearImg" src="" alt="">
+    </div>
+</div>
+
+<div id="dogapi" class="tab-page">
+    <div class="card">
+        <h2>The Dog API (API Key Required)</h2>
+        <button class="api-btn" onclick="loadDogAPI()">Load Random Dog</button>
+        <br>
+        <img id="dogapiImg" src="" alt="">
+    </div>
+</div>
+
+<div id="catapi" class="tab-page">
+    <div class="card">
+        <h2>The Cat API (API Key Required)</h2>
+        <button class="api-btn" onclick="loadCatAPI()">Load Random Cat</button>
+        <br>
+        <img id="catapiImg" src="" alt="">
+    </div>
+</div>
+
+<script>
+function showTab(tabId) {
+    document.querySelectorAll('.tab-page').forEach(t => t.style.display = 'none');
+    document.getElementById(tabId).style.display = 'block';
+}
+showTab('placedog');
+
+function loadPlaceDog() {
+    document.getElementById('placedogImg').src = `https://place.dog/420/350?rnd=${Math.random()}`;
+}
+
+function loadPlaceBear() {
+    document.getElementById('placebearImg').src = `https://placebear.com/420/350?rnd=${Math.random()}`;
+}
+
+const DOG_API_KEY = "YOUR DOGlive_jbNv4elL4MkO2TLCmKDUpvCZsaYfKD8Ai4WWpb2suglVEuMtEEMYPIxsVHFFJmjA API KEY HERE";
+function loadDogAPI() {
+    fetch("https://api.thedogapi.com/v1/images/search", {
+        headers: { "x-api-key": DOG_API_KEY }
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("dogapiImg").src = data[0].url;
+    });
+}
+
+const CAT_API_KEY = "Ylive_tm0p6jMCG0HV35ecUJcuK3LTQUvqMoAlYgg7HYYjrroOxGOrBNDRfyIMLAsNQqdNOUR CAT API KEY HERE";
+function loadCatAPI() {
+    fetch("https://api.thecatapi.com/v1/images/search", {
+        headers: { "x-api-key": CAT_API_KEY }
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("catapiImg").src = data[0].url;
+    });
+}
+</script>
+
+</body>
+</html>
